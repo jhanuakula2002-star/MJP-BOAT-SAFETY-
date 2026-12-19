@@ -1,26 +1,100 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MJP BOAT SAFETY</title>
+
 <style>
-body{margin:0;background:#071a2b;color:white;font-family:Arial;text-align:center}
-header{background:#123b58;padding:25px 10px}
-h1{color:#39e0ef;margin:5px}
-p{line-height:1.5}
-.container{padding:15px;max-width:450px;margin:auto}
-.card{background:#16415c;padding:20px;margin:15px 0;border-radius:15px}
-#status{font-size:25px;font-weight:bold;color:#35e69a}
-#reading{font-size:40px;color:#39e0ef;font-weight:bold}
-button{width:90%;padding:17px;margin:9px 0;border:0;border-radius:10px;color:white;font-size:18px;font-weight:bold}
-.safe{background:#159b62}
-.danger{background:#d83242}
-.connect{background:#087eaa}
-#history{text-align:left}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #071b2d;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+header {
+  background: #123d5b;
+  padding: 25px 10px;
+  border-bottom: 4px solid #20cce0;
+}
+
+h1 {
+  color: #20d9ed;
+  font-size: 28px;
+  margin: 5px;
+}
+
+header p { margin: 8px; }
+
+.container {
+  width: 92%;
+  max-width: 480px;
+  margin: auto;
+  padding: 15px 0;
+}
+
+.card {
+  background: #123b57;
+  margin: 18px 0;
+  padding: 22px 15px;
+  border-radius: 15px;
+  border: 1px solid #28617c;
+}
+
+h2 {
+  color: #35d9ed;
+  font-size: 21px;
+}
+
+#status {
+  color: #35e69a;
+  font-size: 27px;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+#reading {
+  color: #35d9ed;
+  font-size: 42px;
+  font-weight: bold;
+}
+
+button {
+  display: block;
+  width: 100%;
+  padding: 17px;
+  margin: 12px auto;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.safe { background: #159b62; }
+.danger { background: #d83242; }
+.connect { background: #087eaa; }
+
+#history {
+  text-align: left;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  padding: 20px;
+  color: #b5c9d5;
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -40,24 +114,32 @@ button{width:90%;padding:17px;margin:9px 0;border:0;border-radius:10px;color:whi
 </div>
 
 <div class="card">
-<h2>BOAT CONTROL</h2>
-<button class="safe" onclick="safeMode()">BOAT SAFE</button>
-<button class="danger" onclick="dangerMode()">WATER DETECTED</button>
+<h2>BOAT CONTROL PANEL</h2>
+
+<button type="button" class="safe" onclick="safeMode()">
+BOAT SAFE
+</button>
+
+<button type="button" class="danger" onclick="dangerMode()">
+WATER DETECTED
+</button>
 </div>
 
 <div class="card">
-<h2>BLUETOOTH</h2>
+<h2>BLUETOOTH CONNECTION</h2>
 <p id="bt">NOT CONNECTED</p>
-<button class="connect" onclick="btConnect()">CONNECT BLUETOOTH</button>
+<button type="button" class="connect" onclick="btConnect()">
+CONNECT BLUETOOTH
+</button>
 </div>
 
 <div class="card">
-<h2>EMERGENCY HISTORY</h2>
+<h2>EMERGENCY ALERT HISTORY</h2>
 <div id="history">No alerts recorded.</div>
 </div>
 
 <div class="card">
-<h2>FEATURES</h2>
+<h2>SYSTEM FEATURES</h2>
 <p>Bluetooth Connectivity</p>
 <p>Live Sensor Monitoring</p>
 <p>Boat Safe / Danger Status</p>
@@ -66,45 +148,64 @@ button{width:90%;padding:17px;margin:9px 0;border:0;border-radius:10px;color:whi
 
 </div>
 
+<footer>
+MJP BOAT SAFETY<br>
+Electronics & Hardware Project
+</footer>
+
 <script>
-function safeMode(){
-document.getElementById("status").innerHTML="BOAT SAFE";
-document.getElementById("status").style.color="#35e69a";
-document.getElementById("reading").innerHTML="0";
-document.getElementById("message").innerHTML="ALL SAFE - NO WATER DETECTED";
-addAlert("BOAT SAFE");
+function safeMode() {
+  document.getElementById("status").innerText = "BOAT SAFE";
+  document.getElementById("status").style.color = "#35e69a";
+  document.getElementById("reading").innerText = "0";
+  document.getElementById("message").innerText =
+    "ALL SAFE - NO WATER DETECTED";
+  addHistory("BOAT SAFE");
 }
 
-function dangerMode(){
-document.getElementById("status").innerHTML="BOAT IN DANGER!";
-document.getElementById("status").style.color="#ff5968";
-document.getElementById("reading").innerHTML="98";
-document.getElementById("message").innerHTML="WATER DETECTED - EMERGENCY ALERT";
-addAlert("EMERGENCY ALERT - WATER DETECTED");
+function dangerMode() {
+  document.getElementById("status").innerText = "BOAT IN DANGER!";
+  document.getElementById("status").style.color = "#ff5968";
+  document.getElementById("reading").innerText = "98";
+  document.getElementById("message").innerText =
+    "WATER DETECTED - EMERGENCY ALERT";
+  addHistory("EMERGENCY ALERT - WATER DETECTED");
 }
 
-function addAlert(msg){
-let h=document.getElementById("history");
-if(h.innerHTML==="No alerts recorded.")h.innerHTML="";
-h.innerHTML="<p>"+new Date().toLocaleTimeString()+" - "+msg+"</p>"+h.innerHTML;
+function addHistory(message) {
+  const history = document.getElementById("history");
+
+  if (history.innerText === "No alerts recorded.") {
+    history.innerHTML = "";
+  }
+
+  const entry = document.createElement("p");
+  entry.innerText = new Date().toLocaleTimeString() + " - " + message;
+  history.prepend(entry);
 }
 
-async function btConnect(){
-if(!navigator.bluetooth){
-document.getElementById("bt").innerHTML="BLUETOOTH NOT SUPPORTED IN THIS BROWSER";
-return;
-}
-try{
-let device=await navigator.bluetooth.requestDevice({acceptAllDevices:true});
-document.getElementById("bt").innerHTML="DEVICE SELECTED: "+device.name;
-}catch(e){
-document.getElementById("bt").innerHTML="CONNECTION CANCELLED";
-}
+async function btConnect() {
+  if (!navigator.bluetooth) {
+    document.getElementById("bt").innerText =
+      "Bluetooth requires a supported browser.";
+    return;
+  }
+
+  try {
+    const device = await navigator.bluetooth.requestDevice({
+      acceptAllDevices: true
+    });
+
+    document.getElementById("bt").innerText =
+      "DEVICE SELECTED: " + (device.name || "Bluetooth Device");
+
+  } catch (error) {
+    document.getElementById("bt").innerText =
+      "DEVICE NOT CONNECTED";
+  }
 }
 </script>
 
 </body>
 </html>
 
- 
- 
