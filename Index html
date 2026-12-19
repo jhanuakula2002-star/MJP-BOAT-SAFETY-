@@ -1,57 +1,156 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MJP BOAT SAFETY</title>
 <style>
-body{margin:0;font-family:Arial;background:#071b33;color:white;padding:20px}
-header{text-align:center;padding:20px}
-h1{color:#45d6e8;font-size:27px}
-.card{background:#122e4d;padding:22px;border-radius:18px;margin:18px 0;text-align:center}
-.status{font-size:25px;font-weight:bold;color:#43df91}
-.value{font-size:48px;color:#45d6e8}
-button{padding:14px;border:0;border-radius:12px;background:#16a8c4;color:white;font-size:16px;margin:6px}
-.small{color:#b6c9db;text-align:center}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#071a2b;
+  color:white;
+  text-align:center;
+}
+header{
+  background:#102f4a;
+  padding:25px 12px;
+  border-bottom:3px solid #16c7d9;
+}
+h1{margin:0;color:#35d9eb;font-size:27px}
+header p{font-size:13px;line-height:1.5}
+main{padding:18px;max-width:500px;margin:auto}
+.card{
+  background:#12334d;
+  border-radius:15px;
+  padding:20px;
+  margin:15px 0;
+  box-shadow:0 4px 12px #0005;
+}
+.status{
+  font-size:25px;
+  font-weight:bold;
+  margin:12px;
+  color:#42e69b;
+}
+.reading{font-size:38px;font-weight:bold;color:#35d9eb}
+button{
+  width:45%;
+  padding:14px 5px;
+  margin:7px 1%;
+  border:0;
+  border-radius:9px;
+  font-size:15px;
+  font-weight:bold;
+  color:white;
+}
+.safe{background:#159b62}
+.danger{background:#d83242}
+.connect{background:#087eaa;width:90%}
+ul{text-align:left;line-height:2}
+#history{text-align:left;font-size:14px;line-height:1.8}
+footer{padding:20px;color:#9eb5c5;font-size:12px}
 </style>
 </head>
 <body>
+
 <header>
 <h1>MJP BOAT SAFETY</h1>
-<p>Smart Boat Emergency Alert System</p>
-<p class="small">PM SHRI MJPAPBWCR SCHOOL - SAMANASA</p>
+<p>PM SHRI MJPAPBWCR SCHOOL - SAMANASA</p>
+<p>SMART BOAT ALERT SYSTEM</p>
 </header>
+
+<main>
+
 <div class="card">
 <h2>BOAT CONDITION</h2>
 <div class="status" id="status">BOAT SAFE</div>
-<p id="message">OK - ALL SAFE</p>
+<p>Water Sensor Reading</p>
+<div class="reading" id="reading">0</div>
+<p id="condition">All Safe - No Water Detected</p>
 </div>
+
 <div class="card">
-<p>WATER SENSOR READING</p>
-<div class="value" id="reading">0</div>
-<p id="condition">DRY CONDITION</p>
+<h2>CONTROL PANEL</h2>
+<button class="safe" onclick="setSafe()">SAFE</button>
+<button class="danger" onclick="setDanger()">DANGER</button>
 </div>
+
 <div class="card">
-<h3>DEMO CONTROL</h3>
-<button onclick="safe()">SAFE</button>
-<button onclick="danger()">WATER DETECTED</button>
+<h2>BLUETOOTH CONNECTION</h2>
+<p id="bluetooth">Not Connected</p>
+<button class="connect" onclick="connectBluetooth()">
+CONNECT BLUETOOTH
+</button>
 </div>
-<p class="small">MJP BOAT SAFETY | SAMANASA</p>
+
+<div class="card">
+<h2>EMERGENCY ALERT HISTORY</h2>
+<div id="history">No emergency alerts yet.</div>
+</div>
+
+<div class="card">
+<h2>SYSTEM FEATURES</h2>
+<ul>
+<li>Bluetooth Connectivity</li>
+<li>Live Sensor Monitoring</li>
+<li>Boat Safe / Danger Status</li>
+<li>Emergency Alert History</li>
+</ul>
+</div>
+
+</main>
+
+<footer>
+MJP BOAT SAFETY | Educational Project
+<br>Electronics & Hardware
+</footer>
+
 <script>
-function safe(){
-document.getElementById("status").innerText="BOAT SAFE";
-document.getElementById("status").style.color="#43df91";
-document.getElementById("message").innerText="OK - ALL SAFE";
-document.getElementById("reading").innerText="0";
-document.getElementById("condition").innerText="DRY CONDITION";
+function addHistory(message){
+ const h=document.getElementById("history");
+ if(h.innerText==="No emergency alerts yet.") h.innerHTML="";
+ const time=new Date().toLocaleTimeString();
+ h.innerHTML="<div>"+time+" - "+message+"</div>"+h.innerHTML;
 }
-function danger(){
-document.getElementById("status").innerText="BOAT IN DANGER!";
-document.getElementById("status").style.color="#ff5151";
-document.getElementById("message").innerText="EMERGENCY ALERT";
-document.getElementById("reading").innerText="98";
-document.getElementById("condition").innerText="WATER DETECTED";
+
+function setSafe(){
+ document.getElementById("status").innerText="BOAT SAFE";
+ document.getElementById("status").style.color="#42e69b";
+ document.getElementById("reading").innerText="0";
+ document.getElementById("condition").innerText="All Safe - No Water Detected";
+ addHistory("Boat condition SAFE");
+}
+
+function setDanger(){
+ document.getElementById("status").innerText="BOAT IN DANGER!";
+ document.getElementById("status").style.color="#ff5968";
+ document.getElementById("reading").innerText="98";
+ document.getElementById("condition").innerText="WATER DETECTED - EMERGENCY ALERT";
+ addHistory("EMERGENCY ALERT - Water detected");
+}
+
+async function connectBluetooth(){
+ if(!navigator.bluetooth){
+  document.getElementById("bluetooth").innerText=
+  "Bluetooth requires a supported browser and HTTPS.";
+  return;
+ }
+ try{
+  const device=await navigator.bluetooth.requestDevice({
+   acceptAllDevices:true
+  });
+  document.getElementById("bluetooth").innerText=
+  "Device Selected: "+device.name;
+ }catch(error){
+  document.getElementById("bluetooth").innerText=
+  "Connection cancelled or unavailable.";
+ }
 }
 </script>
+
 </body>
 </html>
+
