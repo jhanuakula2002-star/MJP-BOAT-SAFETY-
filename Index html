@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MJP BOAT SAFETY</title>
+<style>
+body{margin:0;font-family:Arial;background:#071b33;color:white;padding:20px}
+header{text-align:center;padding:20px}
+h1{color:#45d6e8;font-size:27px}
+.card{background:#122e4d;padding:22px;border-radius:18px;margin:18px 0;text-align:center}
+.status{font-size:25px;font-weight:bold;color:#43df91}
+.value{font-size:48px;color:#45d6e8}
+button{padding:14px;border:0;border-radius:12px;background:#16a8c4;color:white;font-size:16px;margin:6px}
+.small{color:#b6c9db;text-align:center}
+</style>
+</head>
+<body>
+<header>
+<h1>MJP BOAT SAFETY</h1>
+<p>Smart Boat Emergency Alert System</p>
+<p class="small">PM SHRI MJPAPBWCR SCHOOL - SAMANASA</p>
+</header>
+<div class="card">
+<h2>BOAT CONDITION</h2>
+<div class="status" id="status">BOAT SAFE</div>
+<p id="message">OK - ALL SAFE</p>
+</div>
+<div class="card">
+<p>WATER SENSOR READING</p>
+<div class="value" id="reading">0</div>
+<p id="condition">DRY CONDITION</p>
+</div>
+<div class="card">
+<h3>DEMO CONTROL</h3>
+<button onclick="safe()">SAFE</button>
+<button onclick="danger()">WATER DETECTED</button>
+</div>
+<p class="small">MJP BOAT SAFETY | SAMANASA</p>
+<script>
+function safe(){
+document.getElementById("status").innerText="BOAT SAFE";
+document.getElementById("status").style.color="#43df91";
+document.getElementById("message").innerText="OK - ALL SAFE";
+document.getElementById("reading").innerText="0";
+document.getElementById("condition").innerText="DRY CONDITION";
+}
+function danger(){
+document.getElementById("status").innerText="BOAT IN DANGER!";
+document.getElementById("status").style.color="#ff5151";
+document.getElementById("message").innerText="EMERGENCY ALERT";
+document.getElementById("reading").innerText="98";
+document.getElementById("condition").innerText="WATER DETECTED";
+}
+</script>
+</body>
+</html>
