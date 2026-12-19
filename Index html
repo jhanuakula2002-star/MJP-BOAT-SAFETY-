@@ -7,9 +7,7 @@
 <title>MJP BOAT SAFETY</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -32,9 +30,7 @@ h1 {
   margin: 5px;
 }
 
-header p {
-  margin: 8px;
-}
+header p { margin: 8px; font-size: 14px; }
 
 .container {
   width: 92%;
@@ -51,10 +47,7 @@ header p {
   border: 1px solid #28617c;
 }
 
-h2 {
-  color: #35d9ed;
-  font-size: 21px;
-}
+h2 { color: #35d9ed; font-size: 21px; }
 
 #status {
   color: #35e69a;
@@ -69,10 +62,7 @@ h2 {
   font-weight: bold;
 }
 
-#message {
-  font-size: 16px;
-  line-height: 1.5;
-}
+#message { font-size: 16px; line-height: 1.5; }
 
 button {
   display: block;
@@ -87,17 +77,9 @@ button {
   cursor: pointer;
 }
 
-.safe {
-  background: #159b62;
-}
-
-.danger {
-  background: #d83242;
-}
-
-.connect {
-  background: #087eaa;
-}
+.safe { background: #159b62; }
+.danger { background: #d83242; }
+.connect { background: #087eaa; }
 
 #history {
   text-align: left;
@@ -132,53 +114,37 @@ footer {
 
   <div class="card">
     <h2>BOAT CONDITION</h2>
-
     <div id="status">BOAT SAFE</div>
-
     <p>Water Sensor Reading</p>
     <div id="reading">0</div>
-
-    <p id="message">
-      ALL SAFE - NO WATER DETECTED
-    </p>
+    <p id="message">ALL SAFE - NO WATER DETECTED</p>
   </div>
 
   <div class="card">
     <h2>BOAT CONTROL PANEL</h2>
-
-    <button type="button" class="safe"
-      onclick="safeMode()">
+    <button type="button" class="safe" onclick="safeMode()">
       BOAT SAFE
     </button>
-
-    <button type="button" class="danger"
-      onclick="dangerMode()">
+    <button type="button" class="danger" onclick="dangerMode()">
       WATER DETECTED
     </button>
   </div>
 
   <div class="card">
     <h2>BLUETOOTH CONNECTION</h2>
-
-    <button type="button" class="connect"
-      onclick="connectBluetooth()">
+    <button type="button" class="connect" onclick="connectBluetooth()">
       CONNECT BLUETOOTH
     </button>
-
-    <p id="bluetoothStatus">
-      Bluetooth: NOT CONNECTED
-    </p>
-
+    <p id="bluetoothStatus">Bluetooth: NOT CONNECTED</p>
     <p class="note">
-      HC-05 Bluetooth module connection
-      will be configured after hardware setup.
+      HC-05 Bluetooth integration is pending hardware setup.
     </p>
   </div>
 
   <div class="card">
     <h2>EMERGENCY ALERT HISTORY</h2>
     <ul id="history">
-      <li>System started - BOAT SAFE</li>
+      <li>System Started - BOAT SAFE</li>
     </ul>
   </div>
 
@@ -186,7 +152,7 @@ footer {
     <h2>PROJECT FEATURES</h2>
     <p>✔ Bluetooth Connectivity</p>
     <p>✔ Water Detection</p>
-    <p>✔ Live Sensor Monitoring (after hardware integration)</p>
+    <p>✔ Sensor Monitoring</p>
     <p>✔ Boat Safe / Danger Status</p>
     <p>✔ Emergency Alert History</p>
   </div>
@@ -199,54 +165,39 @@ footer {
 </footer>
 
 <script>
-
 function addHistory(message) {
   const item = document.createElement("li");
   item.innerText = message;
-  const history = document.getElementById("history");
-  history.prepend(item);
+  document.getElementById("history").prepend(item);
 }
 
 function safeMode() {
-  document.getElementById("status").innerText =
-    "BOAT SAFE";
-
-  document.getElementById("status").style.color =
-    "#35e69a";
-
+  document.getElementById("status").innerText = "BOAT SAFE";
+  document.getElementById("status").style.color = "#35e69a";
   document.getElementById("reading").innerText = "0";
-
   document.getElementById("message").innerText =
     "ALL SAFE - NO WATER DETECTED";
-
   addHistory("BOAT SAFE");
 }
 
 function dangerMode() {
-  document.getElementById("status").innerText =
-    "BOAT IN DANGER!";
-
-  document.getElementById("status").style.color =
-    "#ff5968";
-
+  document.getElementById("status").innerText = "BOAT IN DANGER!";
+  document.getElementById("status").style.color = "#ff5968";
   document.getElementById("reading").innerText = "98";
-
   document.getElementById("message").innerText =
     "WATER DETECTED - EMERGENCY ALERT";
-
   addHistory("EMERGENCY ALERT - WATER DETECTED");
 }
 
 function connectBluetooth() {
   document.getElementById("bluetoothStatus").innerText =
     "Bluetooth: HC-05 SETUP PENDING";
-
   addHistory("Bluetooth connection requested");
 }
-
 </script>
 
 </body>
 </html>
+
 
 
